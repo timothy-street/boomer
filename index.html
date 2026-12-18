@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude, Kindly Explained</title>
+<meta name="claude:search" content="A warm, plain-English beginner's guide to using the Claude AI assistant, written for older adults. Readers work through short lesson cards they can tick off as done, copy handy phrases, print a one-page fridge sheet, look up odd tech words, and read common questions. Cream pages, terracotta and green accents, large friendly type and a drawing of a laptop and a cup of coffee.">
+<style>
+:root{--bg:#fbf6ee;--surface:#fffdf9;--ink:#2b2420;--muted:#5b5048;--accent:#a84a26;--accent-ink:#fffdf9;--accent-soft:#f7e4d6;--green:#2c6449;--green-soft:#e1eee5;--line:#e6d8c6;--tip:#fff4cf;--tip-ink:#4d3d00;--table:#e9c9ad;--table-edge:#d2a982;--screen:#fffdf9;--metal:#cfc6bc;--metal-dark:#a99f94}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1815;--surface:#26211d;--ink:#f3ebe1;--muted:#cbbfb2;--accent:#f0a07c;--accent-ink:#1c1815;--accent-soft:#3d2a20;--green:#8fd1ad;--green-soft:#1f3329;--line:#3d352e;--tip:#3a3218;--tip-ink:#f5e3a4;--table:#4a3426;--table-edge:#5b4030;--screen:#2f2924;--metal:#6b625a;--metal-dark:#4d463f}}
+:root[data-theme="dark"]{--bg:#1c1815;--surface:#26211d;--ink:#f3ebe1;--muted:#cbbfb2;--accent:#f0a07c;--accent-ink:#1c1815;--accent-soft:#3d2a20;--green:#8fd1ad;--green-soft:#1f3329;--line:#3d352e;--tip:#3a3218;--tip-ink:#f5e3a4;--table:#4a3426;--table-edge:#5b4030;--screen:#2f2924;--metal:#6b625a;--metal-dark:#4d463f}
+*{box-sizing:border-box;min-width:0}
+html{font-size:20px;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (max-width:600px){html{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;line-height:1.65;overflow-x:clip}
+h1,h2,h3,.sans,button,nav,.btn,.sheet-bar p{font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+p{margin:0 0 1em}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:14px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:bold;font-size:1rem;text-decoration:none;cursor:pointer;line-height:1.2}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+
+/* Sticky menu */
+.menu{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgb(0 0 0 / .05)}
+.menu .wrap{max-width:1240px;display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.menu a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 13px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:bold;font-size:.9rem}
+.menu a:hover,.menu a.on{background:var(--accent-soft);color:var(--accent)}
+.menu a.home{color:var(--accent)}
+
+/* Hero */
+.hero{background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(28px,5vw,56px)}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:440px;margin:0 auto}}
+.kicker{font-size:.95rem;color:var(--muted);margin-bottom:.3em}
+.hero h1{font-size:clamp(2rem,5vw,2.6rem);line-height:1.08}
+.hero .intro{font-size:1.1rem}
+.hero .aside{font-size:.95rem;color:var(--muted)}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.2em}
+.hero svg{width:100%;height:auto;display:block}
+
+/* Sections */
+.sec{padding:clamp(36px,6vw,60px) 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:var(--surface)}
+.sec h2{font-size:clamp(1.5rem,3.5vw,1.8rem)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:38em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);margin:0 0 20px}
+.sec.alt .card{background:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.two .card{margin:0}
+.steps{padding-left:1.3em;margin:0 0 1em}
+.steps li{margin-bottom:.6em}
+.top{font-size:.9rem;margin:1.6em 0 0}
+
+/* Lesson cards */
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--green-soft);border-radius:14px;padding:12px 18px;margin:0 0 24px}
+.progress p{margin:0;font-weight:bold;color:var(--green)}
+.bar{flex:1 1 160px;height:12px;border-radius:99px;background:var(--surface);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .4s}
+.group{font-size:1.1rem;color:var(--muted);margin:1.2em 0 .6em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:0 0 10px}
+.lc{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;transition:border-color .2s,transform .2s}
+.lc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.lc.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lc svg{width:44px;height:44px;color:var(--accent);margin-bottom:4px}
+.lc small{font-size:.8rem;color:var(--muted);font-weight:bold}
+.lc b{font-size:1.02rem;line-height:1.3}
+.lc span.t{font-size:.86rem;color:var(--muted);line-height:1.4}
+.lc .ok{position:absolute;top:14px;right:14px;display:none;align-items:center;gap:4px;font-size:.78rem;font-weight:bold;color:var(--green);background:var(--green-soft);padding:3px 10px;border-radius:99px}
+.lc.done .ok{display:inline-flex}
+.lc.done svg{color:var(--green)}
+
+/* Lesson reader */
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,32px);margin:24px 0 0}
+.js .lesson{display:none}
+.js .lesson.show{display:block}
+.num{display:inline-block;font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:bold;font-size:.85rem;background:var(--green-soft);color:var(--green);padding:4px 12px;border-radius:999px;margin-bottom:.6em}
+.lesson h3{font-size:clamp(1.3rem,3vw,1.55rem)}
+.say{background:var(--green-soft);border-left:6px solid var(--green);border-radius:10px;padding:14px 18px;margin:0 0 1em}
+.say b{display:block;font-family:"Trebuchet MS",Verdana,sans-serif;font-size:.85rem;color:var(--green);margin-bottom:.2em}
+.tip{background:var(--tip);color:var(--tip-ink);border-radius:10px;padding:12px 16px;margin:0 0 10px;font-size:.95rem}
+.lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.lnav .mid{display:flex;flex-wrap:wrap;gap:10px}
+.mark[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--surface)}
+.lnav .gone{visibility:hidden}
+
+/* Phrases */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.phrase{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.phrase h3{font-size:.95rem;color:var(--muted);margin-bottom:.4em}
+.phrase p{margin:0;font-size:1.05rem}
+.fridge{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--tip);color:var(--tip-ink);border-radius:16px;padding:18px 22px;margin-top:22px}
+.fridge p{margin:0;max-width:30em}
+
+/* Words */
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:4px 32px;margin:0}
+.words div{padding:12px 0;border-bottom:1px dashed var(--line)}
+.words dt{font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:bold;font-size:1.05rem;color:var(--accent)}
+.words dd{margin:.2em 0 0}
+
+/* Questions */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 20px;margin:0 0 12px}
+summary{cursor:pointer;font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:bold;font-size:1.05rem;padding:16px 0;min-height:52px;list-style-position:outside}
+details p{margin:0 0 16px}
+.sec.alt details{background:var(--bg)}
+
+/* Quiz + coming soon */
+.quiz{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--accent-soft);border-radius:20px;padding:clamp(20px,3.5vw,30px)}
+.quiz svg{width:72px;height:72px}
+.quiz details{background:var(--surface);margin:0}
+@media (max-width:520px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.soon{border:2px dashed var(--line);border-radius:16px;padding:18px 20px;background:transparent}
+.soon h3{font-size:1.05rem;margin-bottom:.3em}
+.soon p{margin:0 0 .5em;color:var(--muted);font-size:.95rem}
+.soon .st{display:inline-block;margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;font-size:.8rem;font-weight:bold;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px}
+footer{padding:36px 0 56px;color:var(--muted);font-size:.9rem}
+
+/* Fridge sheet view */
+#sheet{display:none}
+body.sheet > *:not(#sheet){display:none!important}
+body.sheet #sheet{display:block}
+.sheet-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px max(16px,4vw);background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.sheet-bar p{margin:0;max-width:34em;font-size:.95rem}
+.page{max-width:760px;margin:28px auto 48px;background:#fff;color:#1d1915;border:1px solid #ddd;border-radius:6px;padding:40px 44px;box-shadow:0 6px 24px rgb(0 0 0 / .12);font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif}
+.page h2{font-size:1.6rem;margin:0 0 .1em;color:#1d1915}
+.page .sub{color:#555;margin:0 0 1.2em;font-size:.95rem}
+.page ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.page li{border:2px solid #e3d6c6;border-radius:10px;padding:10px 14px;font-size:.95rem;line-height:1.4}
+.page li b{display:block;font-size:.75rem;color:#8a3b1d;margin-bottom:2px}
+.page .never{margin-top:18px;border:2px solid #8a3b1d;border-radius:10px;padding:12px 16px;font-size:.92rem}
+.page .never b{color:#8a3b1d}
+.page .foot{margin:14px 0 0;font-size:.8rem;color:#666}
+@media (max-width:600px){.page{padding:24px 18px;margin:16px}.page ol{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  html{font-size:12pt}
+  .menu,.go,.lnav,.fridge,.top,.progress,.sheet-bar,#lessons .cards,.group{display:none!important}
+  .js .lesson{display:block!important;break-inside:avoid}
+  body{background:#fff;color:#000}
+  body.sheet .page{box-shadow:none;border:0;margin:0;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Sections of this guide">
+  <div class="wrap">
+    <a class="home" href="#top">Kindly Explained</a>
+    <a href="#start">Start here</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#phrases">Handy phrases</a>
+    <a href="#words">Odd words</a>
+    <a href="#questions">Questions</a>
+    <a href="#quiz">The quiz</a>
+    <a href="#soon">Coming soon</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker sans">A patient, plain-English guide</p>
+      <h1>Claude, Kindly Explained</h1>
+      <p class="intro">How to get real help from Claude, the AI assistant, without a computer science degree, a grandchild on speed dial, or a single headache. Take your time. Nobody's grading this. (Okay, there's one tiny quiz. It's optional and it's very nice.)</p>
+      <p class="aside">Grab a cup of coffee. We'll wait. Actually, we drew you one.</p>
+      <div class="go">
+        <a class="btn" href="#start">Start here</a>
+        <a class="btn ghost" href="#lessons">Jump to the lessons</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 440 340" role="img" aria-label="A drawing of a laptop on a kitchen table. On the screen, someone asks Claude what a letter means, and Claude offers to go through it line by line. Beside it sit a steaming cup of coffee and a pair of reading glasses. A sticky note on the laptop says: No grades. Promise.">
+      <!-- table -->
+      <path d="M0 262 Q220 244 440 262 L440 340 L0 340 Z" fill="var(--table)"/>
+      <path d="M0 262 Q220 244 440 262" fill="none" stroke="var(--table-edge)" stroke-width="4"/>
+      <!-- laptop shadow -->
+      <ellipse cx="200" cy="284" rx="150" ry="12" fill="var(--table-edge)" opacity=".7"/>
+      <!-- laptop screen -->
+      <rect x="70" y="40" width="262" height="196" rx="14" fill="var(--metal-dark)"/>
+      <rect x="80" y="50" width="242" height="176" rx="8" fill="var(--screen)"/>
+      <rect x="80" y="50" width="242" height="22" rx="8" fill="var(--accent-soft)"/>
+      <circle cx="94" cy="61" r="4" fill="var(--accent)"/><circle cx="107" cy="61" r="4" fill="var(--line)"/><circle cx="120" cy="61" r="4" fill="var(--line)"/>
+      <!-- user bubble -->
+      <rect x="138" y="86" width="172" height="48" rx="14" fill="var(--accent)"/>
+      <text x="224" y="106" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="14" font-weight="bold" fill="var(--accent-ink)">What does this</text>
+      <text x="224" y="124" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="14" font-weight="bold" fill="var(--accent-ink)">letter mean?</text>
+      <!-- claude bubble -->
+      <rect x="92" y="146" width="186" height="48" rx="14" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+      <text x="185" y="166" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="14" fill="var(--green)">Happy to help. Let's go</text>
+      <text x="185" y="184" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="14" fill="var(--green)">through it line by line.</text>
+      <!-- type box -->
+      <rect x="92" y="202" width="218" height="16" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <!-- laptop base -->
+      <path d="M44 236 L358 236 L380 268 Q381 274 374 274 L28 274 Q21 274 22 268 Z" fill="var(--metal)"/>
+      <path d="M22 268 L380 268 Q381 274 374 274 L28 274 Q21 274 22 268 Z" fill="var(--metal-dark)"/>
+      <rect x="170" y="246" width="62" height="12" rx="4" fill="var(--metal-dark)" opacity=".6"/>
+      <!-- sticky note -->
+      <g transform="rotate(7 300 50)">
+        <rect x="262" y="18" width="92" height="74" fill="#ffe37a"/>
+        <path d="M262 18 L354 18 L354 30 L262 30 Z" fill="#f5d35a"/>
+        <text x="308" y="54" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="14" font-weight="bold" fill="#4d3d00">No grades.</text>
+        <text x="308" y="74" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="14" font-weight="bold" fill="#4d3d00">Promise.</text>
+      </g>
+      <!-- mug -->
+      <ellipse cx="398" cy="290" rx="34" ry="8" fill="var(--table-edge)" opacity=".7"/>
+      <path d="M372 216 L424 216 L420 286 Q398 294 376 286 Z" fill="var(--green)"/>
+      <path d="M372 216 L386 216 L384 288 Q379 287 376 286 Z" fill="#fff" opacity=".18"/>
+      <ellipse cx="398" cy="216" rx="26" ry="7" fill="#5b3a22"/>
+      <path d="M423 232 Q446 234 442 254 Q438 270 420 268" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M390 204 Q382 190 392 178 Q400 166 392 152 M406 204 Q398 190 408 178 Q416 166 408 152" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <!-- reading glasses -->
+      <g fill="none" stroke="var(--ink)" stroke-width="4">
+        <ellipse cx="58" cy="300" rx="22" ry="14"/>
+        <ellipse cx="114" cy="302" rx="22" ry="14"/>
+        <path d="M80 298 Q86 292 92 299"/>
+        <path d="M36 296 L8 286"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="start" class="sec">
+  <div class="wrap">
+    <h2>Start here: what Claude is (and isn't)</h2>
+    <p class="lead">Claude is a computer program you talk to by typing (or speaking, on a phone). You ask it something in everyday words, and it writes back in everyday words.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Think of it as a very well-read helper</h3>
+        <p>Picture a helpful neighbor who has read an enormous number of books, letters and manuals. They can explain things, help you write, sort out a recipe, or untangle a confusing letter from the insurance company. They never get tired of questions, and they never sigh when you ask the same thing twice.</p>
+        <p style="margin:0;">But this neighbor has never actually met you. They don't know your doctor, your street, or that you hate cilantro, unless you tell them. And now and then they say something wrong with complete confidence, like a man giving directions at a gas station.</p>
+      </div>
+      <div class="card">
+        <h3>Getting in the door</h3>
+        <ol class="steps">
+          <li>On a computer, go to <strong>claude.ai</strong> in your web browser. On a phone, look for the <strong>Claude</strong> app in your app store. It's the one made by a company called Anthropic.</li>
+          <li>Sign up with your email address. There's a free version to start with, so you can try it before deciding anything.</li>
+          <li>You'll see a box that invites you to type. That's it. That's the whole machine. Type a question and press Enter.</li>
+        </ol>
+        <p style="margin:0;color:var(--muted);">No wires to plug in. No manual the size of a phone book. If you can write a text message, you can do this.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lessons" class="sec alt">
+  <div class="wrap">
+    <h2>The lessons</h2>
+    <p class="lead">Short lessons, each with a plain idea, an example you can copy, and a tip. Pick any card to open it. Do one a day, or all of them before lunch. Your call.</p>
+    <div class="progress" id="progress" hidden>
+      <p id="progress-text">You've finished 0 of 7 lessons.</p>
+      <div class="bar" aria-hidden="true"><i id="progress-bar"></i></div>
+    </div>
+    <div id="cards"></div>
+
+    <!-- To add a lesson: copy one <article> below, give it the next id (l8, l9...),
+         and set data-group, data-icon and data-teaser. The card appears by itself. -->
+    <article id="l1" class="lesson" data-group="Talking to Claude" data-icon="chat" data-teaser="Whole sentences beat clipped little search phrases.">
+      <span class="num">Lesson 1</span>
+      <h3>Talk to it like a person, not a search box</h3>
+      <p>Years of search engines trained us to type in clipped little phrases: "best tomato fertilizer." Claude does much better with whole sentences, the way you'd explain it to a friend over the fence.</p>
+      <p>The more specific you are, the better the answer. "Help me with my garden" gets you a pamphlet. Tell it what you're growing, where you live, and what's going wrong, and you get advice that actually fits.</p>
+      <div class="say"><b>Instead of:</b> tomato yellow leaves</div>
+      <div class="say"><b>Try saying:</b> My tomato plants in Central Florida have yellow leaves at the bottom, and it's been raining a lot. I water them every morning. What's likely going on, and what should I do this week?</div>
+      <p class="tip">Tip: You can't be too wordy. Claude doesn't mind reading a long paragraph. It has excellent patience and no other plans.</p>
+    </article>
+
+    <article id="l2" class="lesson" data-group="Talking to Claude" data-icon="tag" data-teaser="Two sentences about you change everything.">
+      <span class="num">Lesson 2</span>
+      <h3>Give it the backstory</h3>
+      <p>Claude starts every new conversation knowing nothing about you. Two sentences of background change everything. Who is this for? What's it for? What should it avoid?</p>
+      <div class="say"><b>Try saying:</b> I'm 72, retired, and not very technical. Please explain things in plain language and keep it short. Now: what's the difference between a Roth IRA and a regular one?</div>
+      <p>If you find yourself typing the same background every time, look in Claude's <strong>Settings</strong> for a place to tell it about yourself and how you like answers. Write it once, and it remembers for future chats. It's like a name tag that never falls off.</p>
+      <p class="tip">Tip: Tell it what tone you want. "Write this like a friendly note, not a legal document" works wonders on letters to the homeowners association.</p>
+    </article>
+
+    <article id="l3" class="lesson" data-group="Talking to Claude" data-icon="plan" data-teaser="Look at the drawing before anyone knocks down a wall.">
+      <span class="num">Lesson 3</span>
+      <h3>Ask for a plan before the work</h3>
+      <p>For anything bigger than a quick question, like planning a trip, organizing a reunion, or writing a long letter, ask Claude to lay out a plan first. Then you look it over, fix what's wrong, and only then say "go ahead."</p>
+      <p>It's the same reason you look at the contractor's drawing before they knock down the wall.</p>
+      <div class="say"><b>Try saying:</b> I want to plan a 4-day trip to Savannah in March for me and my wife. We walk slowly and love history and good seafood. Before you write a full itinerary, give me a short outline and ask me any questions you have.</div>
+      <p class="tip">Tip: "Ask me any questions you have" is a magic phrase. Claude will check what it doesn't know instead of guessing.</p>
+    </article>
+
+    <article id="l4" class="lesson" data-group="Talking to Claude" data-icon="redo" data-teaser="The first answer is a first draft. Send it back.">
+      <span class="num">Lesson 4</span>
+      <h3>Say "try again," as often as you like</h3>
+      <p>The first answer is a first draft. If it's too long, too fancy, or just not what you meant, say so. You won't hurt its feelings. It doesn't have any. (We checked.)</p>
+      <div class="say"><b>Try saying:</b> That's too long. Cut it in half and use simpler words.</div>
+      <div class="say"><b>Or:</b> Good start, but make it warmer. This is for my granddaughter's graduation card.</div>
+      <p class="tip">Tip: Point at the exact part you don't like: "The second paragraph sounds stiff." Specific complaints get specific fixes, just like at a restaurant.</p>
+      <p class="tip">Another trick the pros use: if an answer went badly off track, don't pile correction on correction. Hover over or tap your own earlier message, look for the little pencil to edit it, and ask a better question. It's like rewinding the tape instead of recording over it.</p>
+    </article>
+
+    <article id="l5" class="lesson" data-group="Keeping things tidy and safe" data-icon="fresh" data-teaser="A clean slate fixes what ten more messages can't.">
+      <span class="num">Lesson 5</span>
+      <h3>Start a fresh chat when things get muddled</h3>
+      <p>Claude remembers everything said in the current conversation. That's helpful, until the conversation wanders from your taxes to your tomatoes to your cousin's wedding. A long, tangled chat can make its answers fuzzier.</p>
+      <p>When you switch to a new subject, or things start going in circles, start a <strong>new chat</strong>. There's a button for it, usually near the top or side of the screen. A clean slate often fixes what ten more messages couldn't.</p>
+      <p class="tip">Tip: Before you leave a long chat, ask "Summarize what we decided in a few lines." Copy that into the new chat and you're right back where you were, minus the clutter.</p>
+    </article>
+
+    <article id="l6" class="lesson" data-group="Keeping things tidy and safe" data-icon="check" data-teaser="The more it matters, the more you check.">
+      <span class="num">Lesson 6</span>
+      <h3>Trust, but double-check</h3>
+      <p>Claude is very good, but it's not always right. It can mix up a date, misremember a phone number, or invent a book that sounds real. It says these things in the same calm, confident voice it uses for everything else, which is exactly why you should check.</p>
+      <p>A good rule: the more it matters, the more you check. A recipe idea? Go for it. Medicine doses, legal deadlines, money moves, or anything you'd regret? Confirm with the pharmacist, the official website, or a real professional.</p>
+      <div class="say"><b>Try saying:</b> How sure are you about that? What parts should I double-check, and where?</div>
+      <p class="tip">Tip: Ask Claude to show its work: "Where does that come from?" If it can't say, treat the answer like gossip at the barber shop. Interesting, but not gospel.</p>
+      <p class="tip">Want a second opinion? Open a new chat, paste in the first answer, and ask Claude to look for mistakes. A fresh set of eyes catches things, even when the eyes are the same program.</p>
+    </article>
+
+    <article id="l7" class="lesson" data-group="Keeping things tidy and safe" data-icon="lock" data-teaser="Passwords stay home. Scam texts get a second look.">
+      <span class="num">Lesson 7</span>
+      <h3>Keep your private things private</h3>
+      <p>Talk to Claude freely about your questions and your life. But some things should never go into any chat window, with any company, ever:</p>
+      <ul class="steps">
+        <li>Passwords and PINs</li>
+        <li>Your full Social Security number</li>
+        <li>Bank account and credit card numbers</li>
+      </ul>
+      <p>Claude doesn't need any of these to help you. If a letter you want explained has an account number on it, cover that part up first.</p>
+      <p>And here's a bonus: Claude is a great scam detector. If you get a strange email or text, paste it in (without your personal details) and ask.</p>
+      <div class="say"><b>Try saying:</b> I got this text saying my package is held and I need to pay $1.99. Does this look like a scam? (Then paste the text.)</div>
+      <p class="tip">Tip: Real banks, Medicare and the IRS do not ask you to pay with gift cards. Not even nicely. Not even at Christmas.</p>
+    </article>
+  </div>
+</section>
+
+<section id="phrases" class="sec">
+  <div class="wrap">
+    <h2>Handy phrases to keep by the computer</h2>
+    <p class="lead">These little phrases do a lot of heavy lifting. Copy them straight into Claude, word for word. Plagiarism is encouraged here.</p>
+    <div class="grid" id="phrase-grid">
+      <div class="phrase"><h3>When it's confusing</h3><p>"Explain that like I'm a smart friend who isn't an expert."</p></div>
+      <div class="phrase"><h3>When it's too long</h3><p>"Give me the short version in three sentences."</p></div>
+      <div class="phrase"><h3>When you want options</h3><p>"Give me three different ways to say this."</p></div>
+      <div class="phrase"><h3>Before big jobs</h3><p>"Ask me any questions you have before you start."</p></div>
+      <div class="phrase"><h3>When you're not sure it's right</h3><p>"How confident are you? What should I double-check?"</p></div>
+      <div class="phrase"><h3>For letters and emails</h3><p>"Make it polite but firm, and under 150 words."</p></div>
+      <div class="phrase"><h3>For step-by-step help</h3><p>"Walk me through it one step at a time and wait for me after each step."</p></div>
+      <div class="phrase"><h3>When you're stuck in circles</h3><p>"Summarize what we've figured out so far." (Then start a new chat.)</p></div>
+    </div>
+    <div class="fridge">
+      <p><strong>Want these on the fridge?</strong> We've laid them out on one tidy page, big enough to read without hunting for your glasses. (Though you know where they are. They're on your head.)</p>
+      <button class="btn" type="button" id="open-sheet">Show the fridge sheet</button>
+    </div>
+  </div>
+</section>
+
+<section id="words" class="sec alt">
+  <div class="wrap">
+    <h2>Odd words, decoded</h2>
+    <p class="lead">The tech world loves a fancy word. Here's what they actually mean.</p>
+    <dl class="words">
+      <div><dt>AI (artificial intelligence)</dt><dd>A computer program that can do things that used to need a person, like writing or answering questions. Not a robot. Not plotting anything. Mostly just very good with words.</dd></div>
+      <div><dt>Chat (or conversation)</dt><dd>One back-and-forth with Claude, like a single phone call. Start a new one anytime.</dd></div>
+      <div><dt>Prompt</dt><dd>Whatever you type to Claude. A fancy word for "what you said."</dd></div>
+      <div><dt>Hallucination</dt><dd>When AI states something false as if it were true. No mushrooms involved. This is why Lesson 6 exists.</dd></div>
+      <div><dt>Context</dt><dd>The background you give it, plus everything said so far in the chat. More good context, better answers.</dd></div>
+      <div><dt>Projects</dt><dd>On some plans, a folder where you keep related chats and notes together, so Claude already knows the background for, say, "Kitchen remodel" or "Family history."</dd></div>
+      <div><dt>Claude Code</dt><dd>A version of Claude built for computer programmers. You don't need it. It's mentioned here only because some of the best tips in this guide started out as advice for programmers.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="questions" class="sec">
+  <div class="wrap">
+    <h2>Questions people actually ask</h2>
+    <p class="lead">Tap or click a question to see the answer.</p>
+    <details><summary>Can I break it?</summary><p>No. You cannot break Claude by asking the "wrong" thing. The worst that happens is a so-so answer, and then you ask again. Go ahead, poke it.</p></details>
+    <details><summary>Is there a real person reading my messages and typing back?</summary><p>No. The replies are written by the computer program, instantly. That's why it can answer at 3 a.m. without complaining.</p></details>
+    <details><summary>Does it know what's happening in the news today?</summary><p>Not always. It learned from a big pile of writing up to a certain date. Some versions can look things up on the web, but for today's news, weather or prices, check a trusted source too.</p></details>
+    <details><summary>Will it replace my doctor or lawyer?</summary><p>No. It's great for understanding the words on a lab report or preparing questions to bring to your appointment. Decisions about your health, money and legal matters still belong with you and the real professionals.</p></details>
+    <details><summary>Do I have to be polite to it?</summary><p>You don't have to, but "please" and "thank you" never hurt anybody, and good manners are a hard habit to break. Your mother would be proud.</p></details>
+    <details><summary>What if I don't like the answer?</summary><p>Say so, and say why. "Too complicated," "too long," or "that's not what I meant" are all perfectly good things to type. See <a href="#l4">Lesson 4</a>.</p></details>
+  </div>
+</section>
+
+<section id="quiz" class="sec alt">
+  <div class="wrap">
+    <div class="quiz">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 4 L45 25 L68 27 L50 42 L56 65 L36 53 L16 65 L22 42 L4 27 L27 25 Z" fill="#f2c94c" stroke="#c99a1a" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div>
+        <h2>The one tiny, optional quiz</h2>
+        <p><strong>Question:</strong> Claude just told you the pharmacy closes at 9 p.m. What do you do?</p>
+        <details><summary>Show me the answer</summary><p>Call the pharmacy or check its website before you drive over. If you got that right, give yourself a gold star. If you got it wrong, give yourself a gold star anyway. That's the kind of quiz this is. (We drew you one, just in case.)</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="soon" class="sec">
+  <div class="wrap">
+    <h2>Coming soon to this guide</h2>
+    <p class="lead">This guide is still growing, like a good tomato plant in July. New lessons will land here, and then move up into the lessons once they're ripe.</p>
+    <div class="grid">
+      <div class="soon"><h3>Claude on your phone</h3><p>Talking instead of typing, and snapping a photo of a confusing letter.</p><p class="st">Being written. Slowly. With snacks.</p></div>
+      <div class="soon"><h3>Writing letters that get results</h3><p>Complaints, thank-yous, and notes to the HOA board.</p><p class="st">Currently in a strongly worded draft</p></div>
+      <div class="soon"><h3>Planning trips without the stress</h3><p>Itineraries, packing lists, and slow-walking routes.</p><p class="st">Packed. Not yet left the driveway.</p></div>
+      <div class="soon"><h3>Making sense of paperwork</h3><p>Bills, benefits letters and the fine print, explained.</p><p class="st">On hold. Your call is important to us.</p></div>
+      <div class="soon"><h3>Family history and stories</h3><p>Turning memories into something the grandkids will read.</p><p class="st">Gathering stories</p></div>
+      <div class="soon"><h3>Spotting scams, round two</h3><p>The newest tricks, and how to ask Claude for a second opinion.</p><p class="st">Scammers keep inventing new material</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Several lessons here are plain-English versions of tips from the <a href="https://github.com/shanraisshan/claude-code-best-practice">Claude Code Best Practice</a> collection on GitHub, which was written for programmers. We translated it for everyone else.</p>
+    <p style="margin:0;">This is an independent beginner's guide. It isn't made by or affiliated with Anthropic, the company that makes Claude.</p>
+  </div>
+</footer>
+
+<div id="sheet">
+  <div class="sheet-bar">
+    <p><strong>Here's your fridge sheet.</strong> To print it, press <strong>Ctrl</strong> and <strong>P</strong> together (on a Mac, <strong>Command</strong> and <strong>P</strong>), or choose Print from your browser's menu. Only this page will print.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn" type="button" id="print-sheet">Print</button>
+      <button class="btn ghost" type="button" id="close-sheet">Back to the guide</button>
+    </div>
+  </div>
+  <div class="page">
+    <h2>Things to say to Claude</h2>
+    <p class="sub">Copy any of these into Claude, word for word. From the guide "Claude, Kindly Explained."</p>
+    <ol id="sheet-list"></ol>
+    <p class="never"><b>Never type into any chat:</b> passwords or PINs, your full Social Security number, or bank and credit card numbers. Claude doesn't need them. And real banks, Medicare and the IRS never ask for gift cards.</p>
+    <p class="foot">The more it matters, the more you double-check: medicine, money and legal deadlines go to a real professional.</p>
+  </div>
+</div>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const KEY = 'cke-done-v1';
+  const icons = {
+    chat: '<path d="M6 10a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 7v-7h0a6 6 0 0 1-4-6z"/><path d="M14 14h16M14 20h10"/>',
+    tag: '<path d="M6 8h18l14 14-14 14L6 22z"/><circle cx="14" cy="15" r="3"/>',
+    plan: '<rect x="7" y="6" width="30" height="32" rx="4"/><path d="M14 16h16M14 23h16M14 30h9"/>',
+    redo: '<path d="M33 18a12 12 0 1 0 2 9"/><path d="M34 8v10H24"/>',
+    fresh: '<rect x="8" y="10" width="28" height="26" rx="5"/><path d="M22 17v12M16 23h12"/>',
+    check: '<circle cx="19" cy="19" r="11"/><path d="M27 27l10 10"/><path d="M14 19l4 4 7-8"/>',
+    lock: '<rect x="8" y="19" width="28" height="19" rx="4"/><path d="M14 19v-5a8 8 0 0 1 16 0v5"/><path d="M22 26v5"/>'
+  };
+  const svg = n => `<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n] || icons.chat}</svg>`;
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { done = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+
+  const arts = [...document.querySelectorAll('article.lesson')];
+  const groups = [...new Set(arts.map(a => a.dataset.group))];
+  const title = a => a.querySelector('h3').textContent;
+
+  document.getElementById('cards').innerHTML = groups.map(g => `
+    <h3 class="group">${esc(g)}</h3>
+    <div class="cards">${arts.filter(a => a.dataset.group === g).map(a => `
+      <a class="lc" href="#${a.id}" data-id="${a.id}">
+        ${svg(a.dataset.icon)}
+        <small>${esc(a.querySelector('.num').textContent)}</small>
+        <b>${esc(title(a))}</b>
+        <span class="t">${esc(a.dataset.teaser || '')}</span>
+        <span class="ok">Done</span>
+      </a>`).join('')}</div>`).join('');
+
+  arts.forEach((a, i) => {
+    const prev = arts[i - 1], next = arts[i + 1];
+    const nav = document.createElement('div');
+    nav.className = 'lnav';
+    nav.innerHTML = `
+      <a class="btn ghost ${prev ? '' : 'gone'}" href="#${prev ? prev.id : a.id}">&larr; Previous</a>
+      <div class="mid">
+        <button class="btn mark" type="button" data-id="${a.id}" aria-pressed="false">Mark as done</button>
+        <a class="btn ghost" href="#lessons">All lessons</a>
+      </div>
+      <a class="btn ghost ${next ? '' : 'gone'}" href="#${next ? next.id : a.id}">Next &rarr;</a>`;
+    a.appendChild(nav);
+  });
+
+  const paint = () => {
+    document.querySelectorAll('.lc').forEach(c => c.classList.toggle('done', done.includes(c.dataset.id)));
+    document.querySelectorAll('.mark').forEach(b => {
+      const on = done.includes(b.dataset.id);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'Done! (tap to undo)' : 'Mark as done';
+    });
+    const n = arts.filter(a => done.includes(a.id)).length;
+    const box = document.getElementById('progress');
+    box.hidden = false;
+    document.getElementById('progress-text').textContent =
+      n === 0 ? `${arts.length} lessons to go. Tick each one off as you finish it.` :
+      n === arts.length ? `All ${n} lessons done. Go ahead and brag a little.` :
+      `You've finished ${n} of ${arts.length} lessons. Nicely done.`;
+    document.getElementById('progress-bar').style.width = (n / arts.length * 100) + '%';
+  };
+
+  const show = (id, scroll) => {
+    const a = arts.find(x => x.id === id) || arts.find(x => !done.includes(x.id)) || arts[0];
+    arts.forEach(x => x.classList.toggle('show', x === a));
+    document.querySelectorAll('.lc').forEach(c => c.classList.toggle('on', c.dataset.id === a.id));
+    if (scroll) a.scrollIntoView({ block: 'start' });
+  };
+
+  document.addEventListener('click', e => {
+    const m = e.target.closest('.mark');
+    if (!m) return;
+    const id = m.dataset.id;
+    done = done.includes(id) ? done.filter(x => x !== id) : [...done, id];
+    save(); paint();
+  });
+
+  const route = () => {
+    const h = location.hash.slice(1);
+    if (/^l\d+$/.test(h)) show(h, true);
+  };
+  addEventListener('hashchange', route);
+  paint();
+  show(/^l\d+$/.test(location.hash.slice(1)) ? location.hash.slice(1) : null, false);
+  route();
+
+  /* Menu highlight */
+  const links = [...document.querySelectorAll('.menu a[href^="#"]:not(.home)')];
+  const secs = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(es => {
+    es.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(s => spy.observe(s));
+
+  /* Fridge sheet */
+  document.getElementById('sheet-list').innerHTML = [...document.querySelectorAll('#phrase-grid .phrase')]
+    .map(p => `<li><b>${esc(p.querySelector('h3').textContent)}</b>${esc(p.querySelector('p').textContent)}</li>`).join('');
+  let back = 0;
+  document.getElementById('open-sheet').addEventListener('click', () => {
+    back = scrollY;
+    document.body.classList.add('sheet');
+    scrollTo(0, 0);
+    document.getElementById('print-sheet').focus();
+  });
+  document.getElementById('close-sheet').addEventListener('click', () => {
+    document.body.classList.remove('sheet');
+    scrollTo(0, back);
+  });
+  document.getElementById('print-sheet').addEventListener('click', () => {
+    try { window.print(); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>
