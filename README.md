@@ -7,10 +7,10 @@ A warm, plain-English guide to Claude for older readers. Everything lives in `in
 Copy any `<article class="lesson">` block in `index.html`, give it the next id (`l8`, `l9`, ...) and set:
 
 - `data-group`: which heading the card sits under (a new name makes a new group)
-- `data-icon`: one of `chat`, `tag`, `plan`, `redo`, `fresh`, `check`, `lock`
+- `data-icon`: one of `chat`, `tag`, `plan`, `redo`, `fresh`, `check`, `lock`, `phone`, `letter`, `trip`, `paper`, `family`, `shield`
 - `data-teaser`: the one-line blurb on the card
 
-The card, the Previous/Next buttons and the checkmark come with it automatically. Remove the matching "Coming soon" card when a lesson is ready.
+The card, the Previous/Next buttons and the checkmark come with it automatically. Groups appear in the order their first lesson appears in the file.
 
 ## Notes
 
